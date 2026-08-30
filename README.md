@@ -13,7 +13,7 @@ Documentation, specs, design notes, and reproducibility guides for CosmosX Tech 
 ## Documentation index
 
 - [Overview](01-overview.md)
--
+- [On-device perception](02-on-device-perception.md)
   ## Contact
 
 - Email: cosmosxtech@gmail.com

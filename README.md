@@ -10,7 +10,11 @@ Documentation, specs, design notes, and reproducibility guides for CosmosX Tech 
 - Edge inference
 - Embodied interfaces
 
-## Contact
+## Documentation index
+
+- [Overview](01-overview.md)
+-
+  ## Contact
 
 - Email: cosmosxtech@gmail.com
 - Organization: https://github.com/cosmosxtech

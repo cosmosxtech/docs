@@ -32,6 +32,8 @@ Use the exact values configured on the device. MQTT topic names are case-sensiti
 
 **Case-sensitive topic note:** the supplied text document uses lowercase v1, while one screenshot shows uppercase V1. Confirm the exact topic case used by the firmware before deployment.
 
+The device identifier is a routing value only. Do not treat it as an authentication secret; protect broker access with credentials and topic-level permissions.
+
 ## Telemetry behavior
 
 The supplied notes describe device-initiated telemetry using a tele message type. The reporting interval can be configured through the device's general configuration page.

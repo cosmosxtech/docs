@@ -9,7 +9,7 @@
 You will need:
 
 - The Wi-Fi sensor or air-quality device
-- A 2.4 GHz Wi-Fi network supported by the device
+- A Wi-Fi network supported by the device
 - A phone or computer that can connect to the device's temporary access point
 - The local MQTT broker address, port, and credentials, if MQTT is being used
 

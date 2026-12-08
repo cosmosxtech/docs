@@ -1,91 +1,77 @@
 # Hardware Notes
 
-CosmosX Tech on-device perception hardware currently ships in two power configurations and two wireless stacks, sharing the same 24 GHz mmWave sensing core.
+> **Status: Preliminary engineering notes — not a released product datasheet.**  
+> The configuration details in this document must be checked against the current schematic, BOM, firmware, and bench-test records for the exact SKU and hardware revision before they are used for manufacturing, customer quotations, or public product specifications.
+
+This document collects working notes about CosmosX sensing hardware. Configurations and module combinations may differ between prototypes and released products.
 
 ## Sensing core
 
-- Technology: 24 GHz millimeter-wave radar
-- Typical use: human presence, motion/motionless, basic occupancy
-- Output: UART to host MCU; event/data framing depends on module and firmware
-- Mounting: wall / ceiling / desktop; performance is orientation-sensitive
+- Technology currently in the product portfolio: 24 GHz millimeter-wave radar
+- Typical use: human presence, motion, and motionless-presence detection
+- Host interface, signal framing, supply requirements, and performance limits: verify against the exact sensor module and hardware revision
 
-## Variants
+## Candidate power and product configurations
 
-### A. USB-powered variant
+The following configurations appeared in an earlier engineering draft. They are **not confirmed as currently shipping variants** and must be verified before reuse.
 
-- Input: 5V DC, 1A via USB
-- On-board regulation: 5V to 3.3V for MCU and radar logic domain
-- Wireless stack options:
-  - Tuya module variant
-  - ESP module variant (ESP32 / ESP32-C3 class, Wi-Fi + MQTT)
-- Use case: always-on rooms, demo units, standard wired SKU
+### USB-powered configuration — verification required
 
-### B. Battery-powered variant
+- Draft input: 5V DC via USB
+- Confirm regulator topology, current budget, connector, protection, and operating limits from the schematic and BOM
+- Confirm the MCU and radar logic voltage domains from the actual design
 
-- Power: 2 × AAA / LR03 cells, 3.0V nominal
-- Targeted for low-duty-cycle operation and sleep-aware firmware
-- Wireless stack options:
-  - Tuya module variant (Zigbee/Wi-Fi per SKU)
-  - ESP low-power variant (Wi-Fi/BLE, MQTT heartbeat)
-- Use case: retrofit rooms, no-wiring spots, care/occupancy points
+### Battery-powered configuration — verification required
 
-## Wireless stacks
+- Draft battery arrangement: 2 × AAA / LR03
+- Confirm whether this configuration exists as a current prototype or released SKU
+- Confirm battery chemistry, cutoff voltage, sleep current, radio duty cycle, and measured battery life before publishing any runtime claim
 
-| Stack | Module family | Transport | Cloud dependency |
-| --- | --- | --- | --- |
-| Tuya | Tuya module | Zigbee / Wi-Fi per SKU | Tuya app / gateway / cloud ecosystem |
-| ESP | ESP32 / ESP32-C3 | Wi-Fi + MQTT | None for local loop |
+## Wireless and host connectivity
 
-ESP variant is the reference path for local-first event output: device-side processing extracts presence/motion/state events and publishes over MQTT.
+Wireless modules and protocol support are SKU-specific. Do not assume that one firmware image or hardware revision supports every listed protocol.
 
-## Interfaces and power
+For each released SKU, record:
 
-- Radar → MCU: UART (3.3V logic)
-- MCU debug: UART / USB-serial (engineering builds)
-- Power input: USB 5V 1A, or 2×AAA 3V
-- Logic domain: 3.3V
-- Status LED: optional, default off for privacy
+| Item | Required evidence |
+| --- | --- |
+| Module | Exact module part number and revision |
+| Protocol | Zigbee, Wi-Fi, BLE, or other supported protocol |
+| Local interface | UART, GPIO, or other interface verified from design |
+| Data path | Documented event or payload format |
+| Dependencies | Required gateway, broker, controller, or cloud service |
+| Firmware | Release version and compatible hardware revision |
 
 ## Installation and orientation
 
-mmWave radar performance depends strongly on:
+Radar performance can depend on:
 
 - Mounting height and angle
-- Field of view and Fresnel zone
-- Reflective surfaces and metal nearby
-- Wall-mounted / ceiling-mounted / desktop placement
+- Field of view and placement
+- Reflective surfaces and nearby metal
+- Wall, ceiling, or desktop installation
+- Room layout and environmental conditions
 
-Installation notes and recommended orientations should be documented per SKU.
-
-## Design principles
-
-- Keep raw sensing and early event decisions on-device; do not assume cloud connectivity for core presence logic.
-- Track hardware revision, module/batch, and firmware version together.
-- Record calibration and test scenarios so behavior is reproducible.
-- Separate product-specific details from platform-level conventions.
+Installation notes and recommended orientations must be validated for each sensor and enclosure.
 
 ## Reproducibility checklist (per SKU)
 
-- [ ] Power config: USB 5V 1A / 2×AAA
-- [ ] Wireless stack: Tuya / ESP32-C3
-- [ ] Radar module model and antenna/orientation note
-- [ ] UART baud rate and frame format
-- [ ] MQTT topic/event map (ESP variant)
-- [ ] Battery life test condition (AAA variant)
-- [ ] Known limitations
+- [ ] Product name and SKU
+- [ ] Hardware revision and schematic/BOM revision
+- [ ] Sensor and wireless module part numbers
+- [ ] Power input, operating range, and measured current
+- [ ] Host interface, voltage levels, baud rate, and frame format where applicable
+- [ ] Firmware version and release identifier
+- [ ] Supported protocol and integration path
+- [ ] Calibration and installation conditions
+- [ ] Test procedure, results, and known limitations
 
 ## Relation to firmware
 
-Device-side firmware (e.g. radard2mqtt direction) is responsible for:
-
-- Driving the sensor
-- Extracting features/events locally
-- Exposing a unified event protocol over MQTT
-
-Hardware and firmware versions should be tracked together.
+Hardware and firmware versions must be tracked together. A firmware release should identify the hardware revisions it supports and include a concise test record.
 
 ## Related
 
-- [Overview](01-overview.md)
+- [CosmosX overview](01-overview.md)
 - [On-device perception](02-on-device-perception.md)
-- [Local-first data and control](04-local-first-data-control.md) *(forthcoming)*
+- [Local-first data and control](04-local-first-data-control.md)
